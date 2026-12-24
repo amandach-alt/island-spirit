@@ -5,6 +5,13 @@ window.MREAR = {
   price: 980,          // 單價（NT$）。改價時 index.html 內的顯示文字也要一併更新
   maxQty: 10,          // 單次可選數量上限
 
+  /* 0. 綠界線上結帳：填入 Cloudflare Worker 網址後啟用，優先於下方的購買連結與 Email 訂購。
+     這裡只放網址，不可放 HashKey、HashIV、API_SECRET。
+     apiTest 只在網址加上 ?test=1 時使用，不影響一般顧客。 */
+  api: '',             // 正式，例：'https://island-pay.你的帳號.workers.dev'
+  apiTest: 'https://island-pay-test.amandach.workers.dev', // 測試環境，不會實際扣款
+  turnstileKey: '',    // 選填：Cloudflare Turnstile 的 Site Key（可公開）
+
   /* 1. 購買連結
      填入商品頁或結帳頁網址，全站「立即購買」就會直接前往。
      網址可帶 {qty}，會自動換成顧客選的數量。
