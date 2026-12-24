@@ -241,7 +241,33 @@
   <button class="order__copy" type="button" id="oCopy">複製信箱 info@mrearmusic.com</button>
 </dialog>
 
+<!-- 綠界線上結帳：site.config.js 填入 api 後啟用 -->
+<dialog class="order pay" id="pay" aria-labelledby="payTitle">
+  <form method="dialog"><button class="order__x" aria-label="關閉">關閉</button></form>
+  <h2 id="payTitle">訂購島嶼之志</h2>
+  <p class="pay__test" id="payTest" hidden>測試模式，不會實際扣款或出貨</p>
+  <form id="payForm" novalidate>
+    <label>收件人姓名<input name="name" autocomplete="name" maxlength="50" required></label>
+    <label>聯絡電話<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label>收件地址<input name="address" autocomplete="street-address" maxlength="200" placeholder="郵遞區號、縣市、區、路名門牌" required></label>
+    <label>備註（選填）<input name="note" maxlength="200"></label>
+    <div class="pay__hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset id="payMethods"><legend>付款方式</legend></fieldset>
+    <dl class="pay__sum">
+      <dt>島嶼之志 × <span id="payQty">1</span></dt><dd id="paySub"></dd>
+      <dt>運費</dt><dd id="payShip"></dd>
+      <dt>總計</dt><dd id="payTotal"></dd>
+    </dl>
+    <div id="payBot"></div>
+    <p class="pay__err" id="payErr" role="alert" hidden></p>
+    <button class="btn btn--forest btn--full" id="payGo">前往綠界付款</button>
+    <p class="pay__note">付款在綠界 ECPay 頁面完成，本站不會取得您的卡號。填寫的資料僅用於處理這筆訂單、出貨與聯繫。</p>
+  </form>
+</dialog>
+
 <script src="assets/site.config.js"></script>
+<script src="assets/checkout.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>
