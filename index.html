@@ -247,10 +247,15 @@
   <h2 id="payTitle">訂購島嶼之志</h2>
   <p class="pay__test" id="payTest" hidden>測試模式，不會實際扣款或出貨</p>
   <form id="payForm" novalidate>
-    <label>收件人姓名<input name="name" autocomplete="name" maxlength="50" required></label>
-    <label>聯絡電話<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+    <label>取件人姓名<input name="name" autocomplete="name" maxlength="50" placeholder="請填與證件相同的姓名" required></label>
+    <label>手機號碼<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="用於接收取貨通知" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-    <label>收件地址<input name="address" autocomplete="street-address" maxlength="200" placeholder="郵遞區號、縣市、區、路名門牌" required></label>
+    <div class="pay__store" role="group" aria-labelledby="storeLabel">
+      <span id="storeLabel">取貨門市</span>
+      <p id="storeInfo" aria-live="polite" hidden></p>
+      <button type="button" id="storeGo">選擇 7-ELEVEN 門市</button>
+      <input type="hidden" name="address">
+    </div>
     <label>備註（選填）<input name="note" maxlength="200"></label>
     <div class="pay__hp" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <fieldset id="payMethods"><legend>付款方式</legend></fieldset>
