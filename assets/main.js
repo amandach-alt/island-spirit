@@ -34,10 +34,8 @@
 
   /* 商品圖切換 */
   $$('.buy__thumbs button').forEach(b => b.addEventListener('click', () => {
-    /* 電腦版換橫式照片，手機版換直式照片 */
-    const m = $('#buyMain'), { h, v, alt } = b.dataset, set = (k, ws) => ws.map(w => `assets/img/photo-${k}-${w}.webp ${w}w`).join(', ');
-    $('#buyMainV').srcset = set(v + '-v', [600, 1086]);
-    m.srcset = set(h + '-h', [800, 1200, 1536]); m.src = `assets/img/photo-${h}-h-1200.webp`; m.alt = alt;
+    const m = $('#buyMain'), { img, alt } = b.dataset;
+    m.srcset = [600, 1086].map(w => `assets/img/${img}-${w}.webp ${w}w`).join(', '); m.src = `assets/img/${img}-1086.webp`; m.alt = alt;
     $$('.buy__thumbs button').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
 

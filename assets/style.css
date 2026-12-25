@@ -115,9 +115,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 06 */
 .buy{background:var(--khaki);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
-.buy__gallery{display:grid;gap:16px;padding:clamp(40px,6vw,104px) 0 clamp(40px,6vw,104px) var(--gut)}
-.buy__main img{aspect-ratio:3/2;object-fit:cover}
-.buy__thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,112px));gap:12px}
+.buy__gallery{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px 16px;width:min(100%,calc(max(460px,78svh)*.75 + 92px + var(--gut)));padding:clamp(40px,6vw,104px) 0 clamp(40px,6vw,104px) var(--gut)}
+.buy__main img{width:100%;aspect-ratio:1086/1448}
+.buy__thumbs{display:grid;align-content:start;gap:12px}
+.buy__ref{font-size:13px;line-height:1.8;color:var(--soft)}
 .buy__thumbs button{padding:0;display:block;opacity:.65;transition:opacity .3s;border-bottom:2px solid transparent}
 .buy__thumbs button:hover{opacity:1}
 .buy__thumbs button[aria-pressed=true]{opacity:1;border-color:var(--forest)}
@@ -253,8 +254,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .life__intro div{padding-top:20px;max-width:36em}
   .life__trio{gap:12px}
   .buy{grid-template-columns:1fr}
-  .buy__gallery{padding:0;gap:12px}
-  .buy__thumbs{padding:0 var(--gut)}
+  .buy__gallery{grid-template-columns:minmax(0,1fr);width:100%;padding:0;gap:12px}
+  .buy__main img{max-width:600px;margin:0 auto}
+  .buy__thumbs{grid-template-columns:repeat(4,minmax(0,72px));padding:0 var(--gut)}
+  .buy__ref{padding:0 var(--gut)}
   .buy__panel{padding:32px var(--gut) 88px;max-width:none}
   .foot{flex-direction:column-reverse;align-items:flex-start;gap:28px}
   .foot__contact{flex-direction:column;align-items:flex-start;gap:4px}
@@ -280,8 +283,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .note .note__text,.note:not(:first-child) .note__text{padding:24px var(--gut) 56px}
   .life__trio{grid-template-columns:1fr;padding:0}
   .life__trio img{aspect-ratio:1/1}
-  .buy__main img{aspect-ratio:1086/1448}
-  .buy__thumbs{grid-template-columns:repeat(4,minmax(0,72px))}
+  .buy__main img{max-width:none}
   .guide h2#guideTitle{padding:0 24px 16px}
   .guide dl{padding:0 24px 32px}
   .end h2{font-size:min(23px,5.9vw)}
