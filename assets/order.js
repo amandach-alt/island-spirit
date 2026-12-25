@@ -10,7 +10,7 @@
     if (code) { if (atm) { const [b, a] = o.payCode.split('-'); rows.push(['銀行代碼', b, 1], ['轉帳帳號', a, 1]); } else rows.push(['繳費代碼', o.payCode, 1]); rows.push(['繳費期限', o.payExpire]); }
     $('#info').replaceChildren(...rows.flatMap(([k, v, c]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = k; d.textContent = v; if (c) d.className = 'is-code'; return [t, d]; }));
     $('#info').hidden = false;
-    if (o.status === '已付款') say('付款成功', '謝謝您的訂購。我們會依您填寫的地址安排出貨。');
+    if (o.status === '已付款') say('付款成功', '謝謝您的訂購。商品會寄到您指定的 7-ELEVEN 門市，到店後請憑證件取貨。');
     else if (o.status === '付款失敗') say('付款沒有完成', '這筆訂單沒有扣款成功。您可以重新訂購，或改用其他付款方式。');
     else if (o.status === '已取消') say('訂單已取消', '這筆訂單已超過付款期限。需要的話，歡迎重新訂購。');
     else if (o.status === '已退款') say('訂單已退款', '退款入帳時間依發卡銀行或金融機構作業為準。');

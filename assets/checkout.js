@@ -7,12 +7,24 @@
   const $ = s => document.querySelector(s), nt = n => 'NT$' + Number(n).toLocaleString('en-US');
   const dlg = $('#pay'), form = $('#payForm'), go = $('#payGo'), box = $('#payMethods'), errBox = $('#payErr');
   const HINT = { ApplePay: '需使用 Apple 裝置', ATM: '取得帳號後轉帳', CVS: '取得代碼後到超商繳費' };
-  let qty = 1, quote = null, busy = false, id = '', botId = null;
+  let qty = 1, quote = null, busy = false, id = '', botId = null, pay = '';
+  /* 選門市要離開本頁：先把已填的內容暫存在這個分頁，回來再填回去 */
+  const KEY = 'mrear-draft', store = $('#storeGo');
+  const setStore = v => {
+    form.elements.address.value = v; $('#storeInfo').textContent = v; $('#storeInfo').hidden = !v;
+    store.textContent = v ? '更換門市' : '選擇 7-ELEVEN 門市';
+  };
+  const drop = () => { try { sessionStorage.removeItem(KEY); } catch { /* 無法使用暫存 */ } };
+  store.addEventListener('click', () => {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ ...Object.fromEntries(new FormData(form)), qty })); } catch { /* 無法暫存時仍可選門市 */ }
+    location.href = api + '/store' + (new URLSearchParams(location.search).get('live') === '1' ? '?live=1' : '');
+  });
   const newId = () => id = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
   const say = (m, field) => {
     errBox.hidden = !m; errBox.textContent = m || '';
     form.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
-    const f = field && form.elements[field];
+    store.removeAttribute('aria-invalid');
+    const f = field === 'address' ? store : field && form.elements[field];
     if (f && f.setAttribute) { f.setAttribute('aria-invalid', 'true'); f.focus(); }
   };
   const call = async (path, body) => {
@@ -26,7 +38,7 @@
   const draw = () => {
     $('#payQty').textContent = qty;
     if (!quote) { ['#paySub', '#payShip', '#payTotal'].forEach(s => $(s).textContent = '…'); go.disabled = true; return; }
-    const s = sum(), picked = (box.querySelector('input:checked') || {}).value;
+    const s = sum(), picked = (box.querySelector('input:checked') || {}).value || pay;
     $('#paySub').textContent = nt(s.sub); $('#payShip').textContent = s.ship ? nt(s.ship) : quote.shippingFee ? '免運' : '已含在售價內'; $('#payTotal').textContent = nt(s.total);
     box.querySelectorAll('label').forEach(l => l.remove());
     quote.methods.forEach(m => {
@@ -53,20 +65,34 @@
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (busy || !quote) return;
     const d = Object.fromEntries(new FormData(form));
-    const miss = [['name', '請填寫收件人姓名'], ['phone', '請填寫聯絡電話'], ['email', '請填寫 Email'], ['address', '請填寫收件地址']].find(([k]) => !d[k].trim());
+    const miss = [['name', '請填寫取件人姓名'], ['phone', '請填寫手機號碼'], ['email', '請填寫 Email'], ['address', '請選擇取貨門市']].find(([k]) => !d[k].trim());
     if (miss) return say(miss[1], miss[0]);
+    if (!/^09\d{8}$/.test(d.phone.replace(/[\s\-()]/g, ''))) return say('請填寫 09 開頭的手機號碼，取貨通知會傳到這支手機', 'phone');
     say(''); busy = true; go.disabled = true; go.textContent = '正在建立訂單…';
     try {
       const r = await call('/checkout', { ...d, qty, expectedTotal: sum().total, requestId: id, turnstile: botId !== null ? window.turnstile.getResponse(botId) : '' });
       const f = document.createElement('form'); f.method = 'POST'; f.action = r.action; f.hidden = true;
       Object.entries(r.fields).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.append(i); });
-      document.body.append(f); f.submit();
+      drop(); document.body.append(f); f.submit();
     } catch (x) {
       busy = false; go.textContent = '前往綠界付款'; draw(); say(x.message, x.field);
       if (botId !== null) window.turnstile.reset(botId);
       if (x.code === 'DUPLICATE') newId();
       if (['PRICE_CHANGED', 'STOCK', 'QTY', 'OFF'].includes(x.code)) { newId(); quote = await call('/quote').catch(() => quote); draw(); say(x.message); }
     }
+  });
+  /* 從門市地圖回來：填回資料並重新打開訂購視窗 */
+  addEventListener('DOMContentLoaded', () => {
+    const h = new URLSearchParams(location.hash.slice(1)); if (!h.has('store')) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let d = {}; try { d = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* 沒有暫存 */ } drop();
+    for (let i = 1; i < Math.min(+d.qty || 1, C.maxQty); i++) $('#qtyUp').click();
+    C.onCheckout({ qty: Math.max(1, +d.qty || 1) });
+    ['name', 'phone', 'email', 'note'].forEach(k => { if (typeof d[k] === 'string') form.elements[k].value = d[k]; });
+    pay = d.payment || '';
+    const id = h.get('store'), name = (h.get('name') || '').trim(), addr = (h.get('addr') || '').trim(), off = h.get('out') === '1';
+    if (/^\d{6}$/.test(id) && name && addr && !off) setStore(`7-ELEVEN ${name.replace(/門市$/, '')}門市（${id}）${addr}`);
+    else { setStore(typeof d.address === 'string' ? d.address : ''); say(off ? '目前僅配送臺灣本島。離島門市請先來信 info@mrearmusic.com 洽詢。' : '沒有取得門市資料，請再選一次。', 'address'); }
   });
   /* 從綠界按上一頁回來時恢復按鈕；再送出算新的一筆 */
   addEventListener('pageshow', e => { if (e.persisted) { busy = false; newId(); go.textContent = '前往綠界付款'; if (quote) draw(); } });

@@ -58,7 +58,7 @@
   const dlg = $('#order');
   const link = () => C.checkoutUrl ? C.checkoutUrl.replace('{qty}', qty) : mail();
   const mail = () => `mailto:${C.orderEmail}?subject=${encodeURIComponent('訂購「島嶼之志」')}&body=${encodeURIComponent(
-    `您好，我想訂購「島嶼之志」。\n\n數量：${qty} 支\n小計：${nt(qty * C.price)}\n\n收件人：\n電話：\n收件地址：\n`)}`;
+    `您好，我想訂購「島嶼之志」。\n\n數量：${qty} 支\n小計：${nt(qty * C.price)}\n\n取件人：\n手機：\n7-ELEVEN 取貨門市（縣市、門市名稱或店號）：\n`)}`;
   const sync = () => {
     $('#qty').textContent = $('#oQty').textContent = qty;
     $('#sum').textContent = $('#oSum').textContent = nt(qty * C.price);
