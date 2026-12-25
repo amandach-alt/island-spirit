@@ -16,15 +16,15 @@
 <meta property="og:image" content="https://island.mrear.asia/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="島嶼之志米白色長型產品，立於石材上，背景為深森林綠牆面">
+<meta property="og:image:alt" content="島嶼之志的外盒與瓶身，自然側光與葉影">
 <meta property="product:price:amount" content="980">
 <meta property="product:price:currency" content="TWD">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/blix-light.woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="assets/img/hero-1920.webp" imagesrcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w" imagesizes="max(100vw, 178vh)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" media="(max-width: 767.98px)" href="assets/img/hero-m-1200.webp" imagesrcset="assets/img/hero-m-750.webp 750w, assets/img/hero-m-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="image" type="image/webp" media="(min-width: 1200px) and (min-aspect-ratio: 3/2)" href="assets/img/hero-1600.webp" imagesrcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2700.webp 2700w, assets/img/hero-3840.webp 3840w" imagesizes="max(930px, 150vh)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(max-width: 767.98px)" href="assets/img/photo-bloom-v-1086.webp" imagesrcset="assets/img/photo-bloom-v-600.webp 600w, assets/img/photo-bloom-v-1086.webp 1086w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/style.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"島嶼之志","alternateName":"THE SPIRIT OF THE ISLAND","description":"以臺灣檜木、野薑花與高山茶為靈感，將臺灣自然風土轉化為日常可以感受的氣味作品。","brand":{"@type":"Brand","name":"MR. EAR 耳朵先生"},"image":["https://island.mrear.asia/assets/img/og.jpg"],"offers":{"@type":"Offer","price":"980","priceCurrency":"TWD","url":"https://island.mrear.asia/"}}
 </script>
@@ -52,17 +52,17 @@
 
 <!-- 01 首屏 -->
 <section class="hero" id="top">
-  <picture>
-    <source media="(max-width: 767.98px)" type="image/webp" srcset="assets/img/hero-m-750.webp 750w, assets/img/hero-m-1200.webp 1200w" sizes="100vw">
-    <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w" sizes="max(100vw, 178vh)">
-    <img class="hero__img" src="assets/img/hero.jpg" width="2560" height="1440" alt="島嶼之志產品本體立於石材上，晨光斜照在深森林綠的牆面" fetchpriority="high">
+  <picture class="hero__photo">
+    <source media="(max-width: 767.98px)" srcset="assets/img/photo-bloom-v-600.webp 600w, assets/img/photo-bloom-v-1086.webp 1086w" sizes="100vw" width="1086" height="1448">
+    <source media="(min-width: 1200px) and (min-aspect-ratio: 3/2)" srcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2700.webp 2700w, assets/img/hero-3840.webp 3840w" sizes="max(930px, 150vh)" width="1536" height="1024">
+    <img class="hero__img" src="assets/img/hero-1600.webp" srcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2700.webp 2700w, assets/img/hero-3840.webp 3840w" sizes="118vw" width="1536" height="1024" alt="島嶼之志的外盒與瓶身立於石材上，旁邊有白色花朵與綠葉" fetchpriority="high">
   </picture>
   <div class="hero__copy">
     <p class="hero__brand">MR. EAR</p>
     <h1 class="hero__title">島嶼之志</h1>
     <p class="hero__en" lang="en">THE SPIRIT OF THE ISLAND</p>
     <p class="hero__lead">讓一座島嶼的氣息，<br>成為可以帶走的記憶。</p>
-    <p class="hero__body">以臺灣自然風土為靈感，將檜木、野薑花與高山茶的氣息，凝聚成一份屬於島嶼的感官記憶。</p>
+    <p class="hero__body">以臺灣自然風土為靈感，將檜木、野薑花與高山茶的氣息，<br class="dk">凝聚成一份屬於島嶼的感官記憶。</p>
     <div class="hero__cta">
       <a class="btn btn--ivory" href="#buy">立即收藏 NT$980</a>
       <a class="btn btn--line" href="#story">探索島嶼之志</a>
@@ -75,7 +75,7 @@
   <div class="story__open">
     <img src="assets/img/clouds-1600.webp" srcset="assets/img/clouds-900.webp 900w, assets/img/clouds-1600.webp 1600w, assets/img/clouds-2600.webp 2600w" sizes="max(100vw, 150vh)" width="2600" height="1463" loading="lazy" decoding="async" alt="雲海漫過臺灣的山稜">
     <div class="story__title" data-reveal>
-      <h2>一座島嶼，<br>有自己的氣味。</h2>
+      <h2>一座島嶼<br>有自己的氣味</h2>
       <p class="en" lang="en">OUR INSPIRATION</p>
     </div>
   </div>
@@ -85,12 +85,12 @@
       <img src="assets/img/forest-1200.webp" srcset="assets/img/forest-700.webp 700w, assets/img/forest-1200.webp 1200w, assets/img/forest-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw" width="1800" height="2250" loading="lazy" decoding="async" alt="薄霧中的臺灣山林，光線穿過林木">
     </figure>
     <div class="story__text" data-reveal>
-      <p class="story__first">臺灣的山林、花草與茶園，構成了這座島嶼獨有的風景。</p>
-      <p>我們從熟悉的自然氣息出發，將臺灣檜木的沉穩、野薑花的清雅，以及高山茶的悠長韻味，轉化為一款專屬於島嶼的香氣作品。</p>
+      <p class="story__first">臺灣的山林、花草與茶園，<br class="dk">構成了這座島嶼獨有的風景。</p>
+      <p>我們從熟悉的自然氣息出發，將臺灣檜木的沉穩、野薑花的清雅，以及高山茶的悠長韻味，轉化為一款專屬於這座島嶼的香氣作品。</p>
       <p>希望透過氣味，讓人重新感受土地與生活之間的連結。</p>
     </div>
     <figure class="story__ginger" data-reveal>
-      <img src="assets/img/lily-1000.webp" srcset="assets/img/lily-600.webp 600w, assets/img/lily-1000.webp 1000w" sizes="(min-width: 900px) 24vw, 60vw" width="1000" height="1250" loading="lazy" decoding="async" alt="盛開的白色野薑花">
+      <a class="credit" href="credits.html" title="攝影：Dinesh Valke，CC BY-SA 2.0" aria-label="盛開的白色野薑花，查看照片來源"><img src="assets/img/lily-1000.webp" srcset="assets/img/lily-600.webp 600w, assets/img/lily-1000.webp 1000w" sizes="(min-width: 900px) 24vw, 60vw" width="1000" height="1250" loading="lazy" decoding="async" alt="盛開的白色野薑花"></a>
     </figure>
     <figure class="story__tea" data-reveal>
       <img src="assets/img/teafield-1400.webp" srcset="assets/img/teafield-800.webp 800w, assets/img/teafield-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 90vw" width="1400" height="933" loading="lazy" decoding="async" alt="沿山坡展開的高山茶園">
@@ -109,84 +109,64 @@
       <div class="note__img"><img src="assets/img/hinoki-1200.webp" srcset="assets/img/hinoki-700.webp 700w, assets/img/hinoki-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="老樹樹幹的紅褐色木紋與青苔"></div>
       <div class="note__text">
         <h3>臺灣檜木</h3><p class="en" lang="en">HINOKI</p>
-        <p>山林的沉穩，與木質的氣息。</p>
+        <p class="note__scent">山林的沉穩，與木質的氣息</p>
+        <p class="note__mean">象徵時間淬鍊出的底蘊與價值，如同臺灣企業長年深耕、累積實力，在不斷探索中，走出屬於自己的道路</p>
       </div>
     </article>
     <article class="note">
-      <div class="note__img"><img src="assets/img/ginger-1200.webp" srcset="assets/img/ginger-700.webp 700w, assets/img/ginger-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="深綠葉叢間的白色野薑花"></div>
+      <div class="note__img"><a class="credit" href="credits.html" title="攝影：Dinesh Valke，CC BY-SA 2.0" aria-label="盛開的白色野薑花，查看照片來源"><img src="assets/img/ginger-1200.webp" srcset="assets/img/ginger-700.webp 700w, assets/img/ginger-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="深綠葉叢間的白色野薑花"></a></div>
       <div class="note__text">
         <h3>野薑花</h3><p class="en" lang="en">WILD GINGER LILY</p>
-        <p>植物自然生長的，清雅氣息。</p>
+        <p class="note__scent">植物自然生長的，清雅氣息</p>
+        <p class="note__mean">象徵柔韌而蓬勃的生命力，如同臺灣企業面對環境變化與挑戰，仍持續突破、勇於創新，綻放獨特的力量</p>
       </div>
     </article>
     <article class="note">
       <div class="note__img"><img src="assets/img/tea-1200.webp" srcset="assets/img/tea-700.webp 700w, assets/img/tea-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="高山茶園與遠方層疊的山巒"></div>
       <div class="note__text">
         <h3>高山茶</h3><p class="en" lang="en">MOUNTAIN TEA</p>
-        <p>高山茶園的清新，與悠長韻味。</p>
+        <p class="note__scent">高山茶園的清新，與悠長韻味</p>
+        <p class="note__mean">象徵反覆琢磨後的細膩與回甘，如同臺灣企業對品質的堅持，在每一次累積與精進中，淬鍊出值得被世界看見的成果</p>
       </div>
     </article>
   </div>
 </section>
 
-<!-- 04 產品介紹 -->
-<section class="product" id="product">
-  <div class="product__stage">
-    <div class="turn" id="turn" data-frames="36">
-      <img id="turnImg" src="assets/turn/00.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="島嶼之志產品本體，米白色長型包裝，正面印有 MR.EAR 標誌與燙金線條" draggable="false">
-    </div>
-    <label class="turn__ctl"><span>左右拖曳，看看每一面</span>
-      <input type="range" id="turnRange" min="0" max="36" value="0" step="1" aria-label="旋轉產品角度">
-    </label>
-  </div>
-  <div class="product__info" data-reveal>
-    <p class="product__brand">MR. EAR</p>
-    <h2>島嶼之志</h2>
-    <p class="en" lang="en">THE SPIRIT OF THE ISLAND</p>
-    <p class="product__desc">將臺灣自然風土轉化為日常可以感受的氣味作品。從山林、花草到高山茶園，收藏一份屬於這座島嶼的氣息。</p>
-    <p class="price">NT$980<span>／支</span></p>
-    <a class="btn btn--forest" data-buy href="#buy">立即購買</a>
-  </div>
-</section>
-
 <!-- 05 日常 -->
 <section class="life" id="life">
-  <figure class="life__wide">
-    <img src="assets/img/home-1600.webp" srcset="assets/img/home-900.webp 900w, assets/img/home-1600.webp 1600w, assets/img/home-2400.webp 2400w" sizes="100vw" width="2400" height="1600" loading="lazy" decoding="async" alt="靜謐的居家空間，產品立於書本上，旁邊是插著枝葉的白色陶瓶">
-  </figure>
   <div class="life__intro" data-reveal>
     <h2>讓氣味走進日常</h2>
-    <p>它可以留在窗邊，也可以放在讀到一半的書旁，或收進隨身的行李。一段旅程會結束，氣味仍在生活裡，成為一份日常的記憶。</p>
+    <div>
+      <p>每一份卓越的背後，都有一段與這座島嶼共同成長的故事。從土地汲取靈感，在不斷探索與創新中，台灣企業以各自的方式，展現這座島嶼的韌性與獨特。</p>
+      <p>希望這份香氣，能將典禮上的感動帶回日常，讓每一次熟悉的氣息，都再次想起這片土地所孕育的美好。</p>
+    </div>
   </div>
-  <figure class="life__desk" data-reveal>
-    <img src="assets/img/desk-1100.webp" srcset="assets/img/desk-700.webp 700w, assets/img/desk-1100.webp 1100w, assets/img/desk-1600.webp 1600w" sizes="(min-width: 900px) 42vw, 100vw" width="1600" height="2000" loading="lazy" decoding="async" alt="木質書桌上攤開的書與產品，葉影落在書頁">
-    <figcaption>書桌與閱讀時光</figcaption>
-  </figure>
-  <figure class="life__travel" data-reveal>
-    <img src="assets/img/travel-1100.webp" srcset="assets/img/travel-700.webp 700w, assets/img/travel-1100.webp 1100w, assets/img/travel-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 80vw" width="1600" height="2000" loading="lazy" decoding="async" alt="亞麻布上的皮革筆記本與產品">
-    <figcaption>旅行中的個人收藏</figcaption>
-  </figure>
-  <figure class="life__detail" data-reveal>
-    <img src="assets/img/detail-1400.webp" srcset="assets/img/detail-800.webp 800w, assets/img/detail-1400.webp 1400w, assets/img/detail-2000.webp 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="2000" height="1500" loading="lazy" decoding="async" alt="自然光下的產品細節：紙材纖維與燙金線條">
-    <figcaption>自然光下的紙材與燙金</figcaption>
-  </figure>
+  <div class="life__trio" data-reveal>
+    <img src="assets/img/industry-precision-1000.webp" srcset="assets/img/industry-precision-600.webp 600w, assets/img/industry-precision-1000.webp 1000w, assets/img/industry-precision-1500.webp 1500w" sizes="(min-width: 768px) 33vw, 100vw" width="1500" height="1875" loading="lazy" decoding="async" alt="銑床正在切削金屬齒輪">
+    <img src="assets/img/industry-tech-1000.webp" srcset="assets/img/industry-tech-600.webp 600w, assets/img/industry-tech-1000.webp 1000w, assets/img/industry-tech-1500.webp 1500w" sizes="(min-width: 768px) 33vw, 100vw" width="1500" height="1876" loading="lazy" decoding="async" alt="晶圓表面排列整齊的電路">
+    <img src="assets/img/industry-bicycle-1000.webp" srcset="assets/img/industry-bicycle-600.webp 600w, assets/img/industry-bicycle-1000.webp 1000w, assets/img/industry-bicycle-1500.webp 1500w" sizes="(min-width: 768px) 33vw, 100vw" width="1500" height="1875" loading="lazy" decoding="async" alt="職人雙手使用量具調校自行車輪組">
+  </div>
 </section>
 
 <!-- 06 購買 -->
 <section class="buy" id="buy">
-  <div class="buy__gallery">
-    <div class="buy__main"><img id="buyMain" src="assets/img/front-1100.webp" srcset="assets/img/front-700.webp 700w, assets/img/front-1100.webp 1100w, assets/img/front-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="2000" loading="lazy" decoding="async" alt="島嶼之志產品正面"></div>
+  <div class="buy__gallery" id="product">
+    <div class="buy__main"><picture>
+      <source id="buyMainV" media="(max-width: 767.98px)" srcset="assets/img/photo-sun-v-600.webp 600w, assets/img/photo-sun-v-1086.webp 1086w" sizes="100vw" width="1086" height="1448">
+      <img id="buyMain" src="assets/img/photo-bloom-h-1200.webp" srcset="assets/img/photo-bloom-h-800.webp 800w, assets/img/photo-bloom-h-1200.webp 1200w, assets/img/photo-bloom-h-1536.webp 1536w" sizes="(min-width: 900px) 50vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="島嶼之志的外盒與瓶身，正面直立">
+    </picture></div>
     <div class="buy__thumbs" role="group" aria-label="商品圖片">
-      <button type="button" aria-pressed="true" data-img="front" data-alt="島嶼之志產品正面"><img src="assets/img/front-t.webp" width="160" height="200" loading="lazy" alt="正面"></button>
-      <button type="button" aria-pressed="false" data-img="product" data-alt="島嶼之志立於石材上的側角"><img src="assets/img/product-t.webp" width="160" height="200" loading="lazy" alt="側角"></button>
-      <button type="button" aria-pressed="false" data-img="lay" data-alt="島嶼之志平放於紙材上"><img src="assets/img/lay-t.webp" width="160" height="200" loading="lazy" alt="平放"></button>
+      <button type="button" aria-pressed="true" data-h="bloom" data-v="sun" data-alt="島嶼之志的外盒與瓶身，正面直立"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-sun-v-200.webp" width="200" height="267"><img src="assets/img/photo-bloom-h-200.webp" width="200" height="133" loading="lazy" alt="正面"></picture></button>
+      <button type="button" aria-pressed="false" data-h="bottle" data-v="bottle" data-alt="島嶼之志的瓶身正面"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-bottle-v-200.webp" width="200" height="267"><img src="assets/img/photo-bottle-h-200.webp" width="200" height="133" loading="lazy" alt="瓶身"></picture></button>
+      <button type="button" aria-pressed="false" data-h="open" data-v="open" data-alt="打開瓶蓋的島嶼之志，露出噴頭"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-open-v-200.webp" width="200" height="267"><img src="assets/img/photo-open-h-200.webp" width="200" height="133" loading="lazy" alt="噴頭"></picture></button>
+      <button type="button" aria-pressed="false" data-h="hand" data-v="hand" data-alt="手中的島嶼之志瓶身"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-hand-v-200.webp" width="200" height="267"><img src="assets/img/photo-hand-h-200.webp" width="200" height="133" loading="lazy" alt="手持"></picture></button>
     </div>
   </div>
   <div class="buy__panel">
     <h2>島嶼之志</h2>
     <p class="en" lang="en">THE SPIRIT OF THE ISLAND</p>
     <p class="price price--lg">NT$980<span>／支</span></p>
-    <p class="buy__desc">以臺灣檜木、野薑花與高山茶為靈感的香氛作品。為自己，或為某位想念這座島嶼的人，留下一份氣味。</p>
+    <p class="buy__desc">將山林、花草與茶香，凝聚成一份能隨身珍藏的氣味，讓這份來自土地的美好，陪伴自己，也傳遞給重要的人。</p>
     <div class="buy__row">
       <span id="qtyLabel">數量</span>
       <div class="qty" role="group" aria-labelledby="qtyLabel">
@@ -200,7 +180,7 @@
     <a class="btn btn--forest btn--full" data-buy data-buy-now href="mailto:info@mrearmusic.com?subject=%E8%A8%82%E8%B3%BC%E3%80%8C%E5%B3%B6%E5%B6%BC%E4%B9%8B%E5%BF%97%E3%80%8D">立即購買</a>
     <!-- 第三方電商／付款／物流元件掛載點：未設定時不顯示 -->
     <ul class="buy__channels" id="channels" hidden></ul>
-    <dl class="buy__info" id="buyInfo" hidden></dl>
+    <button class="buy__guide" type="button" id="guideOpen" aria-haspopup="dialog" hidden>購買須知</button>
     <div id="cart-mount"></div>
     <div id="payment-mount"></div>
   </div>
@@ -212,24 +192,31 @@
   <div class="end__in" data-reveal>
     <svg class="end__logo" role="img" aria-label="MR. EAR"><use href="#logo"/></svg>
     <p class="end__en" lang="en">KEEP THE FEELING.</p>
-    <h2>讓每一份感受，<br class="only-m">都有被記住的方式。</h2>
+    <h2>讓每一份感受，<br class="only-m">都有值得被記住的方式。</h2>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <p>© 2026 MR. EAR 耳朵先生</p>
-  <p><a href="mailto:info@mrearmusic.com">info@mrearmusic.com</a></p>
-  <details>
-    <summary>影像來源</summary>
-    <p>產品影像依正式包裝稿製作。野薑花攝影：Dinesh Valke，<a href="https://commons.wikimedia.org/wiki/File:Hedychium_coronarium_J.Koenig_(44175304821).jpg" rel="noopener">圖一</a>、<a href="https://commons.wikimedia.org/wiki/File:Hedychium_coronarium_(2097558711).jpg" rel="noopener">圖二</a>，<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>，經裁切與調色。山林、雲海與茶園攝影取自 Unsplash。</p>
-  </details>
+  <p class="foot__copy">© 2026 MR. EAR 耳朵先生</p>
+  <ul class="foot__contact" aria-label="聯絡方式">
+    <li><a href="tel:+886277094888"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.2 3.5h3l1.6 4.2-2 1.5a12.5 12.5 0 0 0 6 6l1.5-2 4.2 1.6v3a2.2 2.2 0 0 1-2.4 2.2A16.3 16.3 0 0 1 4 5.9a2.2 2.2 0 0 1 2.2-2.4Z"/></svg>02-77094888</a></li>
+    <li><a href="mailto:info@mrearmusic.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.6 6.2 8.4 6.6 8.4-6.6"/></svg>info@mrearmusic.com</a></li>
+    <li><a href="https://www.instagram.com/mr.ear_music/" target="_blank" rel="noopener" aria-label="Instagram（在新分頁開啟）"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><path d="M16.9 7.1h.01" stroke-width="2"/></svg>Instagram</a></li>
+  </ul>
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true" inert>
   <p><b>島嶼之志</b><span>NT$980／支</span></p>
   <a class="btn btn--forest" data-buy href="#buy">立即購買</a>
 </div>
+
+<!-- 購買須知：內容由 assets/site.config.js 的 info 產生 -->
+<dialog class="order guide" id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button class="order__x">關閉</button></form>
+  <h2 id="guideTitle">購買須知</h2>
+  <dl id="guideInfo"></dl>
+</dialog>
 
 <!-- 結帳網址尚未設定時的訂購方式 -->
 <dialog class="order" id="order" aria-labelledby="orderTitle">
@@ -268,11 +255,19 @@
     <p class="pay__err" id="payErr" role="alert" hidden></p>
     <button class="btn btn--forest btn--full" id="payGo">前往綠界付款</button>
     <p class="pay__note">付款在綠界 ECPay 頁面完成，本站不會取得您的卡號。填寫的資料僅用於處理這筆訂單、出貨與聯繫。</p>
+    <dl class="pay__seller">
+      <dt>賣家</dt><dd>零加壹文創整合有限公司</dd>
+      <dt>統一編號</dt><dd>24969866</dd>
+      <dt>代表人</dt><dd>林振益</dd>
+      <dt>地址</dt><dd>桃園市中壢區龍川四街45號9樓</dd>
+      <dt>電話</dt><dd><a href="tel:+886277094888">02-77094888</a></dd>
+      <dt>Email</dt><dd><a href="mailto:info@mrearmusic.com">info@mrearmusic.com</a></dd>
+    </dl>
   </form>
 </dialog>
 
-<script src="assets/site.config.js"></script>
-<script src="assets/checkout.js"></script>
-<script src="assets/main.js"></script>
+<script src="assets/site.config.js?v=8"></script>
+<script src="assets/checkout.js?v=8"></script>
+<script src="assets/main.js?v=8"></script>
 </body>
 </html>
