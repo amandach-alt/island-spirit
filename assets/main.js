@@ -32,24 +32,12 @@
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rv.unobserve(e.target); } }), { threshold: .12 });
   $$('[data-reveal],[data-draw]').forEach(el => rv.observe(el));
 
-  /* 產品旋轉 */
-  const turn = $('#turn'), tImg = $('#turnImg'), range = $('#turnRange'), N = +turn.dataset.frames;
-  const src = i => `assets/turn/${String(((i % N) + N) % N).padStart(2, '0')}.webp`;
-  let frame = 0, loaded = false;
-  const show = i => { frame = ((i % N) + N) % N; tImg.src = src(frame); };
-  const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const m = new Image(); m.src = src(i); } };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '300px' }).observe(turn);
-  range.addEventListener('input', () => show(+range.value));
-  let drag = null;
-  turn.addEventListener('pointerdown', e => { drag = { x: e.clientX, f: frame }; turn.setPointerCapture(e.pointerId); turn.classList.add('is-drag'); });
-  turn.addEventListener('pointermove', e => { if (!drag) return; show(drag.f + Math.round((e.clientX - drag.x) / 11)); range.value = frame; });
-  ['pointerup', 'pointercancel'].forEach(t => turn.addEventListener(t, () => { drag = null; turn.classList.remove('is-drag'); }));
-
   /* 商品圖切換 */
   $$('.buy__thumbs button').forEach(b => b.addEventListener('click', () => {
-    const m = $('#buyMain'), k = b.dataset.img;
-    m.srcset = [700, 1100, 1600].map(w => `assets/img/${k}-${w}.webp ${w}w`).join(', ');
-    m.src = `assets/img/${k}-1100.webp`; m.alt = b.dataset.alt;
+    /* 電腦版換橫式照片，手機版換直式照片 */
+    const m = $('#buyMain'), { h, v, alt } = b.dataset, set = (k, ws) => ws.map(w => `assets/img/photo-${k}-${w}.webp ${w}w`).join(', ');
+    $('#buyMainV').srcset = set(v + '-v', [600, 1086]);
+    m.srcset = set(h + '-h', [800, 1200, 1536]); m.src = `assets/img/photo-${h}-h-1200.webp`; m.alt = alt;
     $$('.buy__thumbs button').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
 
@@ -88,8 +76,12 @@
     const ul = $('#channels'); ul.hidden = false;
     C.channels.forEach(c => { const li = document.createElement('li'), a = document.createElement('a'); a.href = c.url; a.textContent = `在 ${c.name} 購買`; a.rel = 'noopener'; li.append(a); ul.append(li); });
   }
+  /* 購買須知視窗 */
   if (C.info.length) {
-    const dl = $('#buyInfo'); dl.hidden = false;
-    C.info.forEach(i => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = i.title; d.textContent = i.text; dl.append(t, d); });
+    const open = $('#guideOpen'), guide = $('#guide'), dl = $('#guideInfo');
+    C.info.forEach(i => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = i.title; d.textContent = i.text; d.innerHTML = d.innerHTML.replace(/7-ELEVEN/g, '<span>$&</span>'); dl.append(t, d); });
+    open.hidden = false;
+    open.addEventListener('click', () => guide.showModal());
+    guide.addEventListener('click', e => { if (e.target === guide) guide.close(); });
   }
 })();
