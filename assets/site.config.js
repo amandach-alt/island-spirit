@@ -10,6 +10,7 @@ window.MREAR = {
      apiTest 只在網址加上 ?test=1 時使用，不影響一般顧客。 */
   api: '',             // 正式，例：'https://island-pay.你的帳號.workers.dev'
   apiTest: 'https://island-pay-test.amandach.workers.dev', // 測試環境，不會實際扣款
+  apiPreview: 'https://island-pay.amandach.workers.dev', // 正式環境，會實際扣款；只在網址加上 ?live=1 時使用。正式開放時把這個網址填到 api
   turnstileKey: '',    // 選填：Cloudflare Turnstile 的 Site Key（可公開）
 
   /* 1. 購買連結
@@ -36,3 +37,9 @@ window.MREAR = {
      可使用頁面上預留的 #cart-mount 與 #payment-mount。 */
   onCheckout: null     // (order) => { cart.add(order.sku, order.qty); return true; }
 };
+
+/* 正式開放前的付款測試：一般顧客看不到；訂單結果頁需要查詢正式訂單，所以一律啟用 */
+(C => {
+  const live = new URLSearchParams(location.search).get('live') === '1' || /\/order(\.html)?$/.test(location.pathname);
+  if (!C.api && live) C.api = C.apiPreview;
+})(window.MREAR);
