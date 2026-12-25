@@ -24,7 +24,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/blix-light.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" media="(min-width: 1200px) and (min-aspect-ratio: 3/2)" href="assets/img/hero-1600.webp" imagesrcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2700.webp 2700w, assets/img/hero-3840.webp 3840w" imagesizes="max(930px, 150vh)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" media="(max-width: 767.98px)" href="assets/img/photo-bloom-v-1086.webp" imagesrcset="assets/img/photo-bloom-v-600.webp 600w, assets/img/photo-bloom-v-1086.webp 1086w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"島嶼之志","alternateName":"THE SPIRIT OF THE ISLAND","description":"以臺灣檜木、野薑花與高山茶為靈感，將臺灣自然風土轉化為日常可以感受的氣味作品。","brand":{"@type":"Brand","name":"MR. EAR 耳朵先生"},"image":["https://island.mrear.asia/assets/img/og.jpg"],"offers":{"@type":"Offer","price":"980","priceCurrency":"TWD","url":"https://island.mrear.asia/"}}
 </script>
@@ -151,16 +151,14 @@
 <!-- 06 購買 -->
 <section class="buy" id="buy">
   <div class="buy__gallery" id="product">
-    <div class="buy__main"><picture>
-      <source id="buyMainV" media="(max-width: 767.98px)" srcset="assets/img/photo-sun-v-600.webp 600w, assets/img/photo-sun-v-1086.webp 1086w" sizes="100vw" width="1086" height="1448">
-      <img id="buyMain" src="assets/img/photo-bloom-h-1200.webp" srcset="assets/img/photo-bloom-h-800.webp 800w, assets/img/photo-bloom-h-1200.webp 1200w, assets/img/photo-bloom-h-1536.webp 1536w" sizes="(min-width: 900px) 50vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="島嶼之志的外盒與瓶身，正面直立">
-    </picture></div>
+    <div class="buy__main"><img id="buyMain" src="assets/img/photo-sun-v-1086.webp" srcset="assets/img/photo-sun-v-600.webp 600w, assets/img/photo-sun-v-1086.webp 1086w" sizes="(min-width: 900px) 40vw, 100vw" width="1086" height="1448" loading="lazy" decoding="async" alt="島嶼之志的外盒與瓶身，正面直立"></div>
     <div class="buy__thumbs" role="group" aria-label="商品圖片">
-      <button type="button" aria-pressed="true" data-h="bloom" data-v="sun" data-alt="島嶼之志的外盒與瓶身，正面直立"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-sun-v-200.webp" width="200" height="267"><img src="assets/img/photo-bloom-h-200.webp" width="200" height="133" loading="lazy" alt="正面"></picture></button>
-      <button type="button" aria-pressed="false" data-h="bottle" data-v="bottle" data-alt="島嶼之志的瓶身正面"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-bottle-v-200.webp" width="200" height="267"><img src="assets/img/photo-bottle-h-200.webp" width="200" height="133" loading="lazy" alt="瓶身"></picture></button>
-      <button type="button" aria-pressed="false" data-h="open" data-v="open" data-alt="打開瓶蓋的島嶼之志，露出噴頭"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-open-v-200.webp" width="200" height="267"><img src="assets/img/photo-open-h-200.webp" width="200" height="133" loading="lazy" alt="噴頭"></picture></button>
-      <button type="button" aria-pressed="false" data-h="hand" data-v="hand" data-alt="手中的島嶼之志瓶身"><picture><source media="(max-width: 767.98px)" srcset="assets/img/photo-hand-v-200.webp" width="200" height="267"><img src="assets/img/photo-hand-h-200.webp" width="200" height="133" loading="lazy" alt="手持"></picture></button>
+      <button type="button" aria-pressed="true" data-img="photo-sun-v" data-alt="島嶼之志的外盒與瓶身，正面直立"><img src="assets/img/photo-sun-v-200.webp" width="200" height="267" loading="lazy" alt="正面"></button>
+      <button type="button" aria-pressed="false" data-img="product-bottle" data-alt="島嶼之志的瓶身正面"><img src="assets/img/product-bottle-200.webp" width="200" height="267" loading="lazy" alt="瓶身"></button>
+      <button type="button" aria-pressed="false" data-img="product-open" data-alt="打開瓶蓋的島嶼之志，露出噴頭"><img src="assets/img/product-open-200.webp" width="200" height="267" loading="lazy" alt="噴頭"></button>
+      <button type="button" aria-pressed="false" data-img="product-hand" data-alt="手中的島嶼之志瓶身"><img src="assets/img/product-hand-200.webp" width="200" height="267" loading="lazy" alt="手持"></button>
     </div>
+    <p class="buy__ref">圖片僅供參考</p>
   </div>
   <div class="buy__panel">
     <h2>島嶼之志</h2>
@@ -266,8 +264,8 @@
   </form>
 </dialog>
 
-<script src="assets/site.config.js?v=8"></script>
-<script src="assets/checkout.js?v=8"></script>
-<script src="assets/main.js?v=8"></script>
+<script src="assets/site.config.js?v=9"></script>
+<script src="assets/checkout.js?v=9"></script>
+<script src="assets/main.js?v=9"></script>
 </body>
 </html>
